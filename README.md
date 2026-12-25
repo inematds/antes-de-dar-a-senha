@@ -39,7 +39,7 @@ Este kit serve para você saber o que nunca entregar à sua IA e pegar de volta 
 - **[Três idiomas](kit/textos.js)**: a página abre em português, inglês e espanhol.
 - **Pedido pronto para a sua IA**: está logo acima.
 - **[Playbook](PLAYBOOK.md)**: mostra como refazer a página desde a pasta vazia.
-- **[10 testes automáticos](tests/regras.test.js)**: conferem as respostas, a ordem dos passos e que a página não pede nem envia nada.
+- **[11 testes automáticos](tests/regras.test.js)**: conferem as respostas, a ordem dos passos e que a página não pede nem envia nada.
 
 ---
 
@@ -50,7 +50,7 @@ Este kit serve para você saber o que nunca entregar à sua IA e pegar de volta 
 | # | Passo | Comando / o que acontece | Quem |
 |---|---|---|---|
 | 1 | Baixar | `git clone https://github.com/inematds/antes-de-dar-a-senha && cd antes-de-dar-a-senha` | 🧠 |
-| 2 | Conferir | `node --test tests/regras.test.js` → 10 testes passando | ⚙️ |
+| 2 | Conferir | `node --test tests/regras.test.js` → 11 testes passando | ⚙️ |
 | 3 | Abrir | abrir `kit/index.html` no navegador (não precisa de servidor) | 🧠 |
 | 4 | Mudar um texto ou item | editar `kit/pt.json` (e `en.json`, `es.json`) ou `kit/regras.js`; depois `node kit/juntar.js` e os testes | 🧠 |
 | 5 | Publicar | `git push` → o GitHub Pages publica sozinho (`.github/workflows/pages.yml`) | ⚙️ |
@@ -65,7 +65,7 @@ Para usar: nenhum pré-requisito além do navegador. Para os testes: Node 18 ou 
 | `kit/pagina.js` | desenha a página; o estado vive só na aba |
 | `kit/pt.json`, `en.json`, `es.json` | os textos |
 | `kit/juntar.js` | junta os três em `textos.js`, para a página abrir sem servidor |
-| `tests/regras.test.js` | 10 testes, com as 1.024 combinações de itens |
+| `tests/regras.test.js` | 11 testes, com as 1.024 combinações de itens |
 
 **Endereços prontos** (`kit/index.html?…`): `lang=pt|en|es` · `modo=penso|dei` · `marca=banco,segredo` · `ia=chatgpt|claude|outro`.
 
@@ -78,7 +78,7 @@ Não troca senha, não entra em conta, não recupera dinheiro e não sabe o que 
 Lidas em 25/12/2026, em inglês, menos a Febraban:
 
 - OpenAI: [memória no ChatGPT](https://help.openai.com/en/articles/8590148-memory-faq), [navegador na nuvem](https://help.openai.com/articles/20001280) e [ordens escondidas](https://openai.com/index/prompt-injections/)
-- Anthropic: [memória no Claude](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) e [Claude no navegador](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely)
+- Anthropic: [memória no Claude](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) , [Claude no navegador](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely) e [permissões da extensão](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide)
 - Google: [aplicativos vinculados](https://support.google.com/accounts/answer/13533235)
 - Febraban: [25 dicas para se prevenir de golpes](https://portal.febraban.org.br/noticia/3545/pt-br/)
 - Palisade Research: [teste de desligamento, arXiv:2509.14260](https://arxiv.org/abs/2509.14260)

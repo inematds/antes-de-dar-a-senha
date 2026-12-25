@@ -1,40 +1,129 @@
 {
  "titulo": "Antes de darle la contraseña a tu IA",
  "lead": "Marca lo que piensas entregarle al asistente, o lo que ya le entregaste. La página muestra la respuesta y qué hacer. No pide ninguna contraseña.",
- "modos": {"penso": "Estoy pensando en darlo", "dei": "Ya lo di"},
+ "modos": {
+  "penso": "Estoy pensando en darlo",
+  "dei": "Ya lo di"
+ },
  "assistente": "¿Qué asistente?",
  "outro": "Otro",
  "marque": "Marca al menos un elemento.",
- "respostas": {"nao": "NO LO ENTREGUES", "olhando": "SOLO CONTIGO MIRANDO", "pode": "PUEDES PEDIRLO"},
+ "respostas": {
+  "nao": "NO LO ENTREGUES",
+  "olhando": "SOLO CONTIGO MIRANDO",
+  "pode": "PUEDES PEDIRLO"
+ },
  "itens": {
-  "banco": {"nome": "La contraseña del banco", "porque": "La contraseña no se comparte, ni siquiera con un programa. Quien tiene la contraseña entra sin ti.", "troca": "Abre el banco tú mismo. Si quieres ayuda con las cuentas, copia solo los números, sin sucursal, cuenta ni contraseña."},
-  "codigo": {"nome": "El código que llega al celular", "porque": "Ese código es la segunda cerradura. Si lo entregas junto con la contraseña, abre la puerta entera.", "troca": "Escribe el código solo en el sitio o en la aplicación oficial."},
-  "cartao": {"nome": "Los datos de la tarjeta", "porque": "La propia OpenAI lo advierte: nunca pegues datos de pago en la conversación.", "troca": "Deja que la IA elija el producto. Quien paga eres tú, en la página de la tienda."},
-  "senha": {"nome": "La contraseña del correo o de otro sitio", "porque": "La contraseña escrita en la conversación queda en el historial. Y quien entra en tu correo puede pedir una contraseña nueva de otros sitios.", "troca": "Si de verdad necesitas entrar en un sitio, usa el formulario de inicio de sesión seguro del asistente, nunca la conversación."},
-  "logado": {"nome": "El banco ya abierto, para que él lo maneje", "porque": "Anthropic desaconseja firmemente usar Claude en el navegador para manejar cuentas financieras.", "troca": "Pídele que te explique el paso a paso. Quien hace clic eres tú."},
-  "assinatura": {"nome": "Firmar un contrato por mí", "porque": "Los contratos y documentos legales también están en la lista de lo que Anthropic desaconseja dejar en manos de Claude en el navegador.", "troca": "Pide un resumen y las dudas que conviene plantear. Lee y firma tú."},
-  "apps": {"nome": "Conectar mi correo, agenda o archivos", "porque": "Una vez conectada la aplicación, el asistente alcanza lo que hay dentro. OpenAI recomienda dar solo el acceso que la tarea necesita.", "troca": "Conecta una aplicación a la vez y desconéctala cuando termine la tarea."},
-  "compra": {"nome": "Hacer una compra o una reserva", "porque": "El asistente debe pedir tu confirmación antes de pagar. Confirmar sin leer es lo mismo que no tener confirmación.", "troca": "Revisa la tienda, el importe y la dirección antes de decir que sí."},
-  "segredo": {"nome": "Contar un dolor o un secreto", "porque": "Con la memoria activada, lo que cuentas puede quedar guardado. Borrar la conversación no siempre borra la memoria.", "troca": "Usa la conversación temporal (ChatGPT) o de incógnito (Claude) y no menciones nombres."},
-  "tarefa": {"nome": "Buscar, resumir o escribir, sin entrar en ninguna cuenta", "porque": "Sin contraseña y sin cuenta abierta, no hay puerta que cerrar después.", "troca": "Solo revisa el resultado antes de usarlo."}
+  "banco": {
+   "nome": "La contraseña del banco",
+   "porque": "La contraseña no se comparte, ni siquiera con un programa. Quien tiene la contraseña entra sin ti.",
+   "troca": "Abre el banco tú mismo. Si quieres ayuda con las cuentas, copia solo los números, sin sucursal, cuenta ni contraseña."
+  },
+  "codigo": {
+   "nome": "El código que llega al celular",
+   "porque": "Ese código es la segunda cerradura. Si lo entregas junto con la contraseña, abre la puerta entera.",
+   "troca": "Escribe el código solo en el sitio o en la aplicación oficial."
+  },
+  "cartao": {
+   "nome": "Los datos de la tarjeta",
+   "porque": "La propia OpenAI lo advierte: nunca pegues datos de pago en la conversación.",
+   "troca": "Deja que la IA elija el producto. Quien paga eres tú, en la página de la tienda."
+  },
+  "senha": {
+   "nome": "La contraseña del correo o de otro sitio",
+   "porque": "La contraseña escrita en la conversación queda en el historial. Y quien entra en tu correo puede pedir una contraseña nueva de otros sitios.",
+   "troca": "Si de verdad necesitas entrar en un sitio, usa el formulario de inicio de sesión seguro del asistente, nunca la conversación."
+  },
+  "logado": {
+   "nome": "El banco ya abierto, para que él lo maneje",
+   "porque": "Anthropic desaconseja firmemente usar Claude en el navegador para manejar cuentas financieras.",
+   "troca": "Pídele que te explique el paso a paso. Quien hace clic eres tú."
+  },
+  "assinatura": {
+   "nome": "Firmar un contrato por mí",
+   "porque": "Los contratos y documentos legales también están en la lista de lo que Anthropic desaconseja dejar en manos de Claude en el navegador.",
+   "troca": "Pide un resumen y las dudas que conviene plantear. Lee y firma tú."
+  },
+  "apps": {
+   "nome": "Conectar mi correo, agenda o archivos",
+   "porque": "Una vez conectada la aplicación, el asistente alcanza lo que hay dentro. OpenAI recomienda dar solo el acceso que la tarea necesita.",
+   "troca": "Conecta una aplicación a la vez y desconéctala cuando termine la tarea."
+  },
+  "compra": {
+   "nome": "Hacer una compra o una reserva",
+   "porque": "El asistente debe pedir tu confirmación antes de pagar. Confirmar sin leer es lo mismo que no tener confirmación.",
+   "troca": "Revisa la tienda, el importe y la dirección antes de decir que sí."
+  },
+  "segredo": {
+   "nome": "Contar un dolor o un secreto",
+   "porque": "Con la memoria activada, lo que cuentas puede quedar guardado. Borrar la conversación no siempre borra la memoria.",
+   "troca": "Usa la conversación temporal (ChatGPT) o de incógnito (Claude) y no menciones nombres."
+  },
+  "tarefa": {
+   "nome": "Buscar, resumir o escribir, sin entrar en ninguna cuenta",
+   "porque": "Sin contraseña y sin cuenta abierta, no hay puerta que cerrar después.",
+   "troca": "Solo revisa el resultado antes de usarlo."
+  }
  },
  "tInstead": "En lugar de eso",
  "tFonte": "Fuente",
  "tPlano": "Si ya lo entregaste, hazlo en este orden",
- "tPlanoSub": "Primero cierra la puerta. Después limpia lo que quedó.",
+ "tPlanoSub": "Primero cierra la puerta y revisa el dinero. Después limpia lo que quedó.",
  "nadaAFazer": "Nada que deshacer aquí.",
  "copiar": "Copiar mi lista",
  "copiado": "Lista copiada",
  "passos": {
-  "trocar": {"nome": "Cambia la contraseña", "como": "En el sitio o en la aplicación oficial. Si usas la misma contraseña en otro lugar, cámbiala allí también."},
-  "cartao": {"nome": "Habla con el banco sobre la tarjeta", "como": "Por la aplicación o por el teléfono que aparece en el reverso de la tarjeta. Pregunta por bloquearla y pedir otra."},
-  "fatores": {"nome": "Activa la verificación en dos pasos", "como": "Así, la contraseña sola no basta para entrar."},
-  "sessao": {"nome": "Cierra la sesión que quedó abierta", "como": {"chatgpt": "En ChatGPT: Configuración, Navegador en la nube, Datos del navegador, Cookies. Borrar los datos del sitio cierra la sesión.", "claude": "Si usaste Claude en el navegador: sal de la cuenta en el propio sitio y quítale el permiso en la configuración de la extensión.", "outro": "Sal de la cuenta en el sitio y busca, en la seguridad de la cuenta, la opción de cerrar las demás sesiones."}},
-  "desligarapp": {"nome": "Desconecta la aplicación", "como": "Desconéctala en la configuración del asistente. Si conectaste la cuenta de Google, abre la página de aplicaciones vinculadas de Google y elimina el vínculo. Eso no borra lo que la aplicación ya recibió."},
-  "documento": {"nome": "Lee lo que se firmó", "como": "Guarda una copia y habla con la otra parte. Si hay dinero o plazos de por medio, busca un abogado."},
-  "apagar": {"nome": "Borra la memoria y también la conversación", "como": {"chatgpt": "En ChatGPT: Configuración, Personalización, Memoria. Borra el elemento y después la conversación en la que lo contaste. Una cosa no borra la otra.", "claude": "En Claude: Settings, Your Claude, Claude's memory. Borra el elemento y después la conversación. Una cosa no borra la otra.", "outro": "Busca la memoria en la configuración. Borra el elemento y después la conversación en la que lo contaste."}},
-  "extrato": {"nome": "Revisa el estado de cuenta", "como": "Mira los movimientos recientes y activa el aviso de movimientos. Si algo no lo hiciste tú, habla con el banco de inmediato."}
+  "trocar": {
+   "nome": "Cambia la contraseña",
+   "como": "En el sitio o en la aplicación oficial. Si usas la misma contraseña en otro lugar, cámbiala allí también."
+  },
+  "cartao": {
+   "nome": "Habla con el banco sobre la tarjeta",
+   "como": "Por la aplicación o por el teléfono que aparece en el reverso de la tarjeta. Pregunta por bloquearla y pedir otra."
+  },
+  "fatores": {
+   "nome": "Activa la verificación en dos pasos",
+   "como": "Así, la contraseña sola no basta para entrar."
+  },
+  "sessao": {
+   "nome": "Cierra la sesión que quedó abierta",
+   "como": {
+    "chatgpt": "En ChatGPT: Configuración, Navegador en la nube, Datos del navegador, Cookies. Borrar los datos del sitio cierra la sesión.",
+    "claude": "Cierra la sesión en el propio sitio. Si usaste la extensión de Claude en Chrome: icono de Claude, tres puntos, \"Extension settings\". Ahí le quitas el permiso al sitio.",
+    "outro": "Sal de la cuenta en el sitio y busca, en la seguridad de la cuenta, la opción de cerrar las demás sesiones."
+   }
+  },
+  "desligarapp": {
+   "nome": "Desconecta la aplicación",
+   "como": "Desconéctala en la configuración del asistente. Si conectaste la cuenta de Google, abre la página de aplicaciones vinculadas de Google y elimina el vínculo. Eso no borra lo que la aplicación ya recibió."
+  },
+  "documento": {
+   "nome": "Lee lo que se firmó",
+   "como": "Guarda una copia y habla con la otra parte. Si hay dinero o plazos de por medio, busca un abogado."
+  },
+  "apagar": {
+   "nome": "Borra la memoria y también la conversación",
+   "como": {
+    "chatgpt": "En ChatGPT: Configuración, Personalización, Memoria. Borra el elemento y después la conversación en la que lo contaste. Una cosa no borra la otra.",
+    "claude": "En Claude: Settings, Your Claude, Claude's memory. Borra el elemento y después la conversación. Una cosa no borra la otra.",
+    "outro": "Busca la memoria en la configuración. Borra el elemento y después la conversación en la que lo contaste."
+   }
+  },
+  "extrato": {
+   "nome": "Revisa el estado de cuenta",
+   "como": "Mira los movimientos recientes y activa el aviso de movimientos. Si algo no lo hiciste tú, habla con el banco de inmediato."
+  }
  },
  "rodape": "Nada de lo que marcas sale de tu dispositivo. Orientación general; no es un servicio del banco ni de las empresas mencionadas. Rutas de los menús según las páginas oficiales al 25/12/2026; pueden cambiar.",
- "guia": "Ver la guía"
+ "guia": "Ver la guía",
+ "itensDei": {
+  "logado": "El banco abierto, para que lo maneje",
+  "assinatura": "Dejé que firmara un contrato",
+  "apps": "Conecté mi correo, agenda o archivos",
+  "compra": "Dejé que hiciera una compra o una reserva",
+  "segredo": "Conté un dolor o un secreto",
+  "tarefa": "Solo pedí búsquedas, resúmenes o textos, sin ninguna cuenta"
+ },
+ "tDinheiro": "¿Salió dinero y no fuiste tú? Habla con el banco antes que nada, por la aplicación o por el teléfono del reverso de la tarjeta.",
+ "ver": "Ver la respuesta"
 }

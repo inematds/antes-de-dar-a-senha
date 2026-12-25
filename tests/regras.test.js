@@ -17,6 +17,9 @@ test('todo item que não é "pode" tem o que fazer; o "pode" não tem', () => {
   for (const i of R.ITENS) assert.equal(i.passos.length > 0, i.resposta !== 'pode', i.id);
 });
 test('entregou a senha do banco: trocar a senha vem primeiro', () => assert.equal(R.plano(['segredo', 'banco'])[0], 'trocar'));
+test('dinheiro em risco: conferir o extrato vem antes de apagar a memória', () => {
+  for (const id of ['banco', 'codigo', 'cartao']) { const p = R.plano([id]); assert.ok(R.dinheiro([id])); assert.ok(p.indexOf('extrato') < p.indexOf('apagar')); }
+});
 test('todo item tem fonte com endereço https', () => {
   for (const i of R.ITENS) { assert.ok(i.fontes.length); i.fontes.forEach(f => assert.match(R.FONTES[f], /^https:\/\//)); }
 });

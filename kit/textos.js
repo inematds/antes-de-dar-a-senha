@@ -70,7 +70,7 @@ const TEXTOS = {
   "tInstead": "Em vez disso",
   "tFonte": "Fonte",
   "tPlano": "Se você já entregou, faça nesta ordem",
-  "tPlanoSub": "Primeiro feche a porta. Depois limpe o que ficou.",
+  "tPlanoSub": "Primeiro feche a porta e confira o dinheiro. Depois limpe o que ficou.",
   "nadaAFazer": "Nada para desfazer aqui.",
   "copiar": "Copiar a minha lista",
   "copiado": "Lista copiada",
@@ -91,7 +91,7 @@ const TEXTOS = {
     "nome": "Feche a sessão que ficou aberta",
     "como": {
      "chatgpt": "No ChatGPT: Configurações, Navegador na nuvem, Dados do navegador, Cookies. Apagar os dados do site encerra o login.",
-     "claude": "Se usou o Claude no navegador: saia da conta no próprio site e retire a permissão dele nas configurações da extensão.",
+     "claude": "Saia da conta no próprio site. Se usou a extensão do Claude no Chrome: ícone do Claude, três pontos, \"Extension settings\". Ali você retira a permissão do site.",
      "outro": "Saia da conta no site e procure, na segurança da conta, a opção de encerrar as outras sessões."
     }
    },
@@ -117,7 +117,17 @@ const TEXTOS = {
    }
   },
   "rodape": "Nada do que você marca sai do seu aparelho. Orientação geral, não é serviço do banco nem das empresas citadas. Caminhos dos menus segundo as páginas oficiais em 25/12/2026; eles podem mudar.",
-  "guia": "Ver o guia"
+  "guia": "Ver o guia",
+  "itensDei": {
+   "logado": "O banco aberto, para ele mexer",
+   "assinatura": "Deixei assinar um contrato",
+   "apps": "Liguei meu e-mail, agenda ou arquivos",
+   "compra": "Deixei fazer uma compra ou reserva",
+   "segredo": "Contei uma dor ou um segredo",
+   "tarefa": "Só pedi pesquisa, resumo ou texto, sem conta nenhuma"
+  },
+  "tDinheiro": "Saiu dinheiro que não foi você? Fale com o banco antes de tudo, pelo aplicativo ou pelo telefone do verso do cartão.",
+  "ver": "Ver a resposta"
  },
  "en": {
   "titulo": "Before you give your AI your password",
@@ -189,7 +199,7 @@ const TEXTOS = {
   "tInstead": "Instead",
   "tFonte": "Source",
   "tPlano": "If you already handed it over, do this in order",
-  "tPlanoSub": "First close the door. Then clean up what was left behind.",
+  "tPlanoSub": "First close the door and check your money. Then clean up what was left behind.",
   "nadaAFazer": "Nothing to undo here.",
   "copiar": "Copy my list",
   "copiado": "List copied",
@@ -210,7 +220,7 @@ const TEXTOS = {
     "nome": "Close the session that was left open",
     "como": {
      "chatgpt": "In ChatGPT: Settings, Cloud browser, Browser data, Cookies. Deleting the site's data ends the login.",
-     "claude": "If you used Claude in the browser: sign out of the account on the site itself and remove its permission in the extension's settings.",
+     "claude": "Sign out of the account on the site itself. If you used the Claude extension in Chrome: Claude icon, three dots, \"Extension settings\". There you revoke the site's permission.",
      "outro": "Sign out of the account on the site and look, in the account's security settings, for the option to end other sessions."
     }
    },
@@ -236,7 +246,17 @@ const TEXTOS = {
    }
   },
   "rodape": "Nothing you check leaves your device. This is general guidance, not a service of the bank or of the companies mentioned. Menu paths are based on the official pages as of December 25, 2026; they may change.",
-  "guia": "See the guide"
+  "guia": "See the guide",
+  "itensDei": {
+   "logado": "My bank already open, for it to use",
+   "assinatura": "I let it sign a contract",
+   "apps": "I connected my email, calendar or files",
+   "compra": "I let it make a purchase or a booking",
+   "segredo": "I shared something painful or a secret",
+   "tarefa": "I only asked for research, summaries or writing, with no account"
+  },
+  "tDinheiro": "Did money leave that you did not send? Contact the bank before anything else, through the app or the phone number on the back of your card.",
+  "ver": "See the answer"
  },
  "es": {
   "titulo": "Antes de darle la contraseña a tu IA",
@@ -308,7 +328,7 @@ const TEXTOS = {
   "tInstead": "En lugar de eso",
   "tFonte": "Fuente",
   "tPlano": "Si ya lo entregaste, hazlo en este orden",
-  "tPlanoSub": "Primero cierra la puerta. Después limpia lo que quedó.",
+  "tPlanoSub": "Primero cierra la puerta y revisa el dinero. Después limpia lo que quedó.",
   "nadaAFazer": "Nada que deshacer aquí.",
   "copiar": "Copiar mi lista",
   "copiado": "Lista copiada",
@@ -329,7 +349,7 @@ const TEXTOS = {
     "nome": "Cierra la sesión que quedó abierta",
     "como": {
      "chatgpt": "En ChatGPT: Configuración, Navegador en la nube, Datos del navegador, Cookies. Borrar los datos del sitio cierra la sesión.",
-     "claude": "Si usaste Claude en el navegador: sal de la cuenta en el propio sitio y quítale el permiso en la configuración de la extensión.",
+     "claude": "Cierra la sesión en el propio sitio. Si usaste la extensión de Claude en Chrome: icono de Claude, tres puntos, \"Extension settings\". Ahí le quitas el permiso al sitio.",
      "outro": "Sal de la cuenta en el sitio y busca, en la seguridad de la cuenta, la opción de cerrar las demás sesiones."
     }
    },
@@ -355,7 +375,17 @@ const TEXTOS = {
    }
   },
   "rodape": "Nada de lo que marcas sale de tu dispositivo. Orientación general; no es un servicio del banco ni de las empresas mencionadas. Rutas de los menús según las páginas oficiales al 25/12/2026; pueden cambiar.",
-  "guia": "Ver la guía"
+  "guia": "Ver la guía",
+  "itensDei": {
+   "logado": "El banco abierto, para que lo maneje",
+   "assinatura": "Dejé que firmara un contrato",
+   "apps": "Conecté mi correo, agenda o archivos",
+   "compra": "Dejé que hiciera una compra o una reserva",
+   "segredo": "Conté un dolor o un secreto",
+   "tarefa": "Solo pedí búsquedas, resúmenes o textos, sin ninguna cuenta"
+  },
+  "tDinheiro": "¿Salió dinero y no fuiste tú? Habla con el banco antes que nada, por la aplicación o por el teléfono del reverso de la tarjeta.",
+  "ver": "Ver la respuesta"
  }
 };
 if (typeof module !== "undefined") module.exports = TEXTOS;

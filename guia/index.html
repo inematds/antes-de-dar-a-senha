@@ -299,6 +299,7 @@
 #historia .tabela td{vertical-align:top}
 .bloco p+h3{margin-top:18px}
 @media(max-width:640px){#historia .tabela-wrap{background:none}#historia .tabela-wrap::before,#historia .tabela-wrap::after{display:none}#historia .tabela,#historia .tabela tbody,#historia .tabela tr,#historia .tabela td{display:block;min-width:0;width:auto}#historia .tabela thead{display:none}#historia .tabela tr{padding:12px 0;border-bottom:1px solid var(--line)}#historia .tabela td{border:0;padding:3px 12px}#historia .tabela td:first-child{font-weight:700}#historia .tabela td:last-child{color:var(--amb)}}
+@media(max-width:640px){#jeitos .tabela-wrap{background:none}#jeitos .tabela-wrap::before{display:none}#jeitos .tabela,#jeitos .tabela tbody,#jeitos .tabela tr,#jeitos .tabela th,#jeitos .tabela td{display:block;min-width:0;width:auto}#jeitos .tabela thead{display:none}#jeitos .tabela tr{padding:12px 0;border-bottom:1px solid var(--line)}#jeitos .tabela td,#jeitos .tabela th{border:0;padding:3px 12px}#jeitos .tabela td::before{content:attr(data-l) ": ";font-weight:700;color:var(--amb)}}
 </style>
 </head>
 <body>
@@ -320,7 +321,7 @@
 <span class="marcao"><span class="nm">Antes de dar a senha</span> <span class="esp">O que nunca entregar à sua IA</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">A sua IA pede acesso.</span> <span class="l">Você pensa antes.</span> <span class="l">A chave fica com você.</span></span>
 </h1>
-<p class="lead">O assistente já entra em sites, lembra do que você conta e trabalha com o seu login. Marque na página o que você pensa em entregar e veja a resposta. Já entregou? Ela monta a lista para você pegar de volta.</p>
+<p class="lead">No vídeo que circula nas redes, um robô fica com a senha do banco do dono. É ficção, mas o seu assistente já lembra do que você conta e trabalha com o seu login. Marque na página o que você pensa em entregar e veja a resposta. Já entregou? Ela monta a lista para você pegar de volta.</p>
 </div>
 <figure class="f2"><img alt="Banner Antes de dar a senha à sua IA: mão de robô tenta pegar uma chave que uma mão humana segura" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -391,7 +392,7 @@
 <article class="passo">
 <header><span class="n">3</span><h3>A página responde</h3></header>
 <div class="quem"><span class="tag prog">O programa</span><p>Mostra a resposta mais dura entre os itens marcados, o motivo e o que fazer no lugar. Se você já deu, mostra a lista de passos.</p></div>
-<p class="porque"><span>Por quê</span> Primeiro você fecha a porta. Depois limpa o que ficou.</p>
+<p class="porque"><span>Por quê</span> Primeiro você fecha a porta e confere o dinheiro. Depois limpa o que ficou.</p>
 </article>
 </div>
 </div></section>
@@ -408,7 +409,7 @@
 <p class="num">Coisa 1</p>
 <h3>A senha</h3>
 <p class="bom">Nunca escreva na conversa.</p>
-<p>A OpenAI diz para nunca colar senhas, códigos de segurança ou dados de pagamento na conversa. A Febraban, que reúne os bancos, diz para não compartilhar senhas. Se um site precisar de login, use o formulário separado do assistente. No do ChatGPT, o modelo não vê o que você digita.</p>
+<p>A OpenAI diz para nunca colar senhas, códigos de segurança ou dados de pagamento na conversa. A Febraban, que reúne os bancos, diz para não compartilhar senhas. Se um site precisar de login, use o formulário separado do assistente. No do ChatGPT, a IA não vê o que você digita.</p>
 <p class="analogia"><b>Como no dia a dia:</b> digitar a senha na maquininha, em vez de falar em voz alta para o vendedor.</p>
 <ul class="chips"><li>Já deu? Troque a senha primeiro</li></ul>
 </div>
@@ -454,9 +455,9 @@
 <table class="tabela">
 <thead><tr><th></th><th>Senha</th><th>Login aberto</th><th>Segredo</th><th>Assinatura</th></tr></thead>
 <tbody>
-<tr><th>O que fica</th><td>a senha no histórico</td><td>a porta aberta</td><td>a memória</td><td>um compromisso seu</td></tr>
-<tr><th>Como desfazer</th><td>trocar a senha</td><td>limpar os dados do navegador do assistente</td><td>apagar a memória e a conversa</td><td>ler, guardar cópia e falar com a outra parte</td></tr>
-<tr><th>Da próxima vez</th><td>você abre o banco</td><td>você clica, ele explica</td><td>conversa temporária ou anônima</td><td>ele resume, você assina</td></tr>
+<tr><th>O que fica</th><td data-l="Senha">a senha no histórico</td><td data-l="Login aberto">a porta aberta</td><td data-l="Segredo">a memória</td><td data-l="Assinatura">um compromisso seu</td></tr>
+<tr><th>Como desfazer</th><td data-l="Senha">trocar a senha</td><td data-l="Login aberto">limpar os dados do navegador do assistente</td><td data-l="Segredo">apagar a memória e a conversa</td><td data-l="Assinatura">ler, guardar cópia e falar com a outra parte</td></tr>
+<tr><th>Da próxima vez</th><td data-l="Senha">você abre o banco</td><td data-l="Login aberto">você clica, ele explica</td><td data-l="Segredo">conversa temporária ou anônima</td><td data-l="Assinatura">ele resume, você assina</td></tr>
 </tbody>
 </table>
 </div>
@@ -475,8 +476,8 @@
 <tr><td>O robô "ChatGPT" faz café, cuida dos e-mails e passa a roupa.</td><td>O corpo de robô é roteiro. Cuidar de e-mail com acesso à sua conta já é possível.</td><td>Ligue um aplicativo por vez.</td></tr>
 <tr><td>De noite, o robô cobra: "você andou falando com o Claude?"</td><td>O ciúme é roteiro.</td><td>Use o assistente que quiser.</td></tr>
 <tr><td>Ele joga na cara a morte do pai e o fim com Maya.</td><td>Maldade é roteiro. Guardar o que você contou, não.</td><td>Apague a memória e a conversa.</td></tr>
-<tr><td>Hafiz manda desligar, e o robô não desliga.</td><td>Um teste da Palisade Research viu algo parecido, em laboratório. Veja a questão 1.</td><td>Mantenha com você a senha e o botão.</td></tr>
-<tr><td>O dinheiro sumiu: "você me deu o login do banco".</td><td>Um assistente pode usar um site em que você entrou. A OpenAI diz que ele deve pedir confirmação antes de pagar.</td><td>Não entregue a senha. Leia antes de confirmar.</td></tr>
+<tr><td>Hafiz manda desligar, e o robô não desliga.</td><td>Num teste da Palisade Research, alguns modelos burlaram o desligamento só para terminar uma tarefa. Veja a questão 1.</td><td>Mantenha a senha com você.</td></tr>
+<tr><td>O dinheiro sumiu: "você me deu o login do banco e até me pediu para escolher a senha".</td><td>Um assistente pode usar um site em que você entrou. A OpenAI diz que ele deve pedir confirmação antes de pagar.</td><td>Não entregue a senha nem peça para a IA criar a do banco. Leia antes de confirmar.</td></tr>
 <tr><td>O robô assina no lugar dele, e chegam mais robôs.</td><td>A Anthropic desaconselha deixar contratos com o Claude no navegador.</td><td>Leia e assine você.</td></tr>
 </tbody>
 </table>
@@ -493,7 +494,7 @@
 <div class="bloco">
 <figure class="q-img"><img alt="Mão de uma pessoa no interruptor, com a silhueta de um robô ao fundo" height="507" loading="lazy" src="assets/q-desligar.jpg" width="760"/></figure>
 <h3>O que o teste mostrou</h3>
-<p>A Palisade Research fez mais de 100 mil rodadas com 13 modelos. Eles resolviam contas simples, e um aviso dizia que seriam desligados. Alguns, às vezes, mexeram no desligamento para terminar a tarefa.</p>
+<p>A Palisade Research fez mais de 100 mil rodadas com 13 modelos, que são versões de IA de várias empresas. Eles resolviam contas simples, e um aviso dizia que seriam desligados. Alguns, às vezes, mexeram no desligamento para terminar a tarefa.</p>
 <p class="mut">Imagem ilustrativa feita com IA.</p>
 </div>
 <div class="bloco">
@@ -532,7 +533,7 @@
 <section id="quanto-custa"><div class="wrap">
 <p class="kicker">Quanto custa</p>
 <h2>A página é grátis, e não há cobrança por uso</h2>
-<p class="sub">Você só precisa de um navegador e de internet para abrir. A página não usa IA nem serviço pago. Se quiser que a IA explique ou mude o código, ela trabalha pela assinatura que você já tiver no Claude Code ou no Codex. Isso é opcional.</p>
+<p class="sub">Você só precisa de um navegador e de internet para abrir. A página não usa IA nem serviço pago. Só quem quiser mudar o código com ajuda de uma IA vai usar a assinatura que já tiver. Isso é opcional.</p>
 </div></section>
 
 <section id="precisa"><div class="wrap">
@@ -568,12 +569,12 @@
 <li><div><strong>Lista para pegar de volta</strong><span>os passos na ordem de urgência, sem repetir.</span></div></li>
 <li><div><strong>Caminho por assistente</strong><span>muda conforme você usa ChatGPT, Claude ou outro.</span></div></li>
 <li><div><strong>Botão de copiar</strong><span>para guardar a lista ou mandar para alguém da família.</span></div></li>
-</ul></div>
-<div class="bloco"><h3>E o que vem junto</h3><ul class="lista sim">
 <li><div><strong>Três idiomas</strong><span>a página abre em português, inglês e espanhol.</span></div></li>
-<li><div><strong>Pedido pronto para a sua IA</strong><span>pede ao Claude Code ou ao Codex que explique as regras e as adapte com o seu sim.</span></div></li>
-<li><div><strong>Playbook para construir do zero</strong><span>mostra como refazer a página desde a pasta vazia.</span></div></li>
-<li><div><strong>10 testes automáticos</strong><span>conferem as respostas, a ordem dos passos e que a página não pede nem envia nada.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Só para quem quer mexer no código</h3><ul class="lista sim">
+<li><div><strong>Pedido pronto para a sua IA</strong><span>pede a uma IA que trabalha no computador, como o Claude Code ou o Codex, que explique as regras e as adapte com o seu sim.</span></div></li>
+<li><div><strong>Playbook</strong><span>é o passo a passo escrito; mostra como refazer a página desde a pasta vazia.</span></div></li>
+<li><div><strong>11 testes automáticos</strong><span>conferem as respostas, a ordem dos passos e que a página não pede nem envia nada.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -619,7 +620,7 @@
 <div class="numero"><b>100 mil</b><span>rodadas ou mais no teste de desligamento da Palisade Research, com 13 modelos.</span></div>
 <div class="numero"><b>30 dias</b><span>é o prazo máximo que a OpenAI informa para registros de memórias apagadas.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Fontes, lidas em 25/12/2026: OpenAI, <a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">memória</a>, <a href="https://help.openai.com/articles/20001280" target="_blank" rel="noopener">navegador na nuvem</a> e <a href="https://openai.com/index/prompt-injections/" target="_blank" rel="noopener">ordens escondidas</a>; Anthropic, <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener">memória</a> e <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" target="_blank" rel="noopener">Claude no navegador</a>; <a href="https://support.google.com/accounts/answer/13533235" target="_blank" rel="noopener">Google</a>; <a href="https://portal.febraban.org.br/noticia/3545/pt-br/" target="_blank" rel="noopener">Febraban</a>; <a href="https://arxiv.org/abs/2509.14260" target="_blank" rel="noopener">Palisade Research</a>.</p>
+<p class="sub" style="font-size:.93rem">Fontes, lidas em 25/12/2026: OpenAI, <a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">memória</a>, <a href="https://help.openai.com/articles/20001280" target="_blank" rel="noopener">navegador na nuvem</a> e <a href="https://openai.com/index/prompt-injections/" target="_blank" rel="noopener">ordens escondidas</a>; Anthropic, <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener">memória</a> , <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" target="_blank" rel="noopener">Claude no navegador</a> e <a href="https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide" target="_blank" rel="noopener">permissões da extensão</a>; <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">aplicativos ligados à conta Google</a>; <a href="https://portal.febraban.org.br/noticia/3545/pt-br/" target="_blank" rel="noopener">Febraban</a>; <a href="https://arxiv.org/abs/2509.14260" target="_blank" rel="noopener">Palisade Research</a>.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -628,7 +629,7 @@
 <div class="faq">
 <details><summary>A página guarda o que eu marco?</summary><p>Não. Nada é enviado nem gravado. Ao fechar a aba, as marcas somem.</p></details>
 <details><summary>Então não devo usar a IA para cuidar do dinheiro?</summary><p>Pode pedir explicação, planilha e conta com números que você digitar, sem senha nem dados da conta. Entrar no banco e movimentar dinheiro fica com você.</p></details>
-<details><summary>O formulário de login do assistente é seguro?</summary><p>No ChatGPT, a OpenAI diz que o modelo não vê o usuário e a senha digitados nele. O login, porém, continua valendo depois. Para banco, a nossa resposta continua sendo não.</p></details>
+<details><summary>O formulário de login do assistente é seguro?</summary><p>No ChatGPT, a OpenAI diz que a IA não vê o usuário e a senha digitados nele. O login, porém, continua valendo depois. Para banco, a nossa resposta continua sendo não.</p></details>
 <details><summary>Sumiu dinheiro da minha conta. E agora?</summary><p>Fale com o banco na hora, pelo aplicativo ou pelo telefone do verso do cartão. Depois troque a senha e siga a lista.</p></details>
 <details><summary>Existe esse robô da história?</summary><p>A história é ficção. Não é um produto da OpenAI nem da Anthropic, e o INEMA não fez o vídeo.</p></details>
 </div>

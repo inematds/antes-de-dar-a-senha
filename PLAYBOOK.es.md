@@ -19,10 +19,10 @@ antes-de-dar-a-senha/
 
 ```mermaid
 flowchart LR
-  A[La persona marca los ítems] --> B{¿Piensa dar o ya dio?}
+  A[La persona marca los ítems] --> B{¿Piensa darla o ya la dio?}
   B -->|Piensa| C[Respuesta más dura entre los ítems]
   C --> D[Motivo, qué hacer en su lugar y fuente]
-  B -->|Ya dio| E[Junta los pasos sin repetir]
+  B -->|Ya la dio| E[Junta los pasos sin repetir]
   E --> F[Ordena del más urgente al menos urgente]
 ```
 
@@ -34,13 +34,13 @@ Antes de escribir una regla, lee las páginas oficiales de los asistentes que us
 
 ## Fase 2: las reglas
 
-**Pedido para la IA:** "Crea `kit/regras.js` con diez ítems. Cada uno tiene `id`, `resposta` (`nao`, `olhando` o `pode`), `fontes` y `passos` para deshacer. Escribe `resposta(ids)`, que devuelve la más dura entre los ítems marcados, y `plano(ids)`, que junta los pasos sin repetir en este orden: cambiar la contraseña, tarjeta, dos pasos, cerrar la sesión, desconectar la aplicación, documento, borrar la memoria, extracto."
+**Pedido para la IA:** "Crea `kit/regras.js` con diez ítems. Cada uno tiene `id`, `resposta` (`nao`, `olhando` o `pode`), `fontes` y `passos` para deshacer. Escribe `resposta(ids)`, que devuelve la más dura entre los ítems marcados, y `plano(ids)`, que junta los pasos sin repetir en este orden: cambiar la contraseña, tarjeta, cerrar la sesión, dos pasos, revisar el extracto, desconectar la aplicación, documento, borrar la memoria."
 
 **Comprueba:** marcar "contraseña del banco" y "secreto" devuelve cambiar la contraseña en primer lugar.
 
 ## Fase 3: los textos
 
-**Pedido para la IA:** "Escribe `kit/pt.json` con nombre, motivo y qué hacer en su lugar, para cada ítem, y con nombre y cómo hacerlo, para cada paso. Lenguaje para quien no es del área. Donde el camino cambia según el asistente, usa las claves `chatgpt`, `claude` y `outro`."
+**Pedido para la IA:** "Escribe `kit/pt.json` con nombre, motivo y qué hacer en su lugar, para cada ítem, y con nombre y cómo hacerlo, para cada paso. Lenguaje de quien no es del área. Donde el camino cambia según el asistente, usa las claves `chatgpt`, `claude` y `outro`."
 
 Traduce los valores a `en.json` y `es.json` sin cambiar las claves. Ejecuta `node kit/juntar.js`.
 
@@ -48,7 +48,7 @@ Traduce los valores a `en.json` y `es.json` sin cambiar las claves. Ejecuta `nod
 
 ## Fase 4: la página
 
-**Pedido para la IA:** "Crea `kit/index.html` y `kit/pagina.js`: dos botones (estoy pensando en dar, ya di), casillas para marcar, y la respuesta al lado. Ningún campo para escribir. Nada de red, cookies ni almacenamiento. La dirección acepta `lang`, `modo`, `marca` e `ia`."
+**Pedido para la IA:** "Crea `kit/index.html` y `kit/pagina.js`: dos botones (estoy pensando en darla, ya la di), casillas para marcar, y la respuesta al lado. Ningún campo para escribir. Nada de red, cookies ni almacenamiento. La dirección acepta `lang`, `modo`, `marca` e `ia`."
 
 **Comprueba:** abre `kit/index.html?modo=dei&marca=banco,segredo` en la computadora y en el celular. No puede haber desplazamiento hacia los lados.
 
@@ -64,8 +64,8 @@ Las que no pueden faltar:
 4. la página no tiene campo de texto ni de contraseña;
 5. el código no envía ni guarda nada.
 
-**Comprueba:** `node --test tests/regras.test.js` → 10 pasando.
+**Comprueba:** `node --test tests/regras.test.js` → 11 pasando.
 
 ## Fase 6: mantener al día
 
-Los menús de los asistentes cambian. Cada tres meses, abre los enlaces de `FONTES`, en `kit/regras.js`, y comprueba los caminos en `passos.sessao` y `passos.apagar` de los textos. Si algo cambió, corrige los tres idiomas, ejecuta `node kit/juntar.js` y las pruebas, actualiza la fecha en el pie de página y publica con `git push`.
+Los menús de los asistentes cambian. Cada tres meses, abre los enlaces de `FONTES`, en `kit/regras.js`, y revisa los caminos en `passos.sessao` y `passos.apagar` de los textos. Si algo cambió, corrige los tres idiomas, ejecuta `node kit/juntar.js` y las pruebas, actualiza la fecha en el pie de página y publica con `git push`.

@@ -34,7 +34,7 @@ Antes de escrever regra, leia as páginas oficiais dos assistentes que o seu pú
 
 ## Fase 2: as regras
 
-**Pedido para a IA:** "Crie `kit/regras.js` com dez itens. Cada um tem `id`, `resposta` (`nao`, `olhando` ou `pode`), `fontes` e `passos` para desfazer. Escreva `resposta(ids)`, que devolve a mais dura entre os itens marcados, e `plano(ids)`, que junta os passos sem repetir na ordem: trocar a senha, cartão, duas etapas, fechar a sessão, desligar o aplicativo, documento, apagar a memória, extrato."
+**Pedido para a IA:** "Crie `kit/regras.js` com dez itens. Cada um tem `id`, `resposta` (`nao`, `olhando` ou `pode`), `fontes` e `passos` para desfazer. Escreva `resposta(ids)`, que devolve a mais dura entre os itens marcados, e `plano(ids)`, que junta os passos sem repetir na ordem: trocar a senha, cartão, fechar a sessão, duas etapas, conferir o extrato, desligar o aplicativo, documento, apagar a memória."
 
 **Confira:** marcar "senha do banco" e "segredo" devolve trocar a senha em primeiro lugar.
 
@@ -64,7 +64,7 @@ Os que não podem faltar:
 4. a página não tem campo de texto nem de senha;
 5. o código não envia nem grava nada.
 
-**Confira:** `node --test tests/regras.test.js` → 10 passando.
+**Confira:** `node --test tests/regras.test.js` → 11 passando.
 
 ## Fase 6: manter em dia
 
