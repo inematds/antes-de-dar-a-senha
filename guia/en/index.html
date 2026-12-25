@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you give your AI your password: what to never hand over</title>
+<meta name="description" content="What to never hand over to ChatGPT, Claude, or any other assistant, and how to take back the password, login, and memory you already gave. Free page.">
+<meta property="og:title" content="Before you give your AI your password">
+<meta property="og:description" content="What to never hand over to your assistant and how to take back what you already gave. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/antes-de-dar-a-senha/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/antes-de-dar-a-senha/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/antes-de-dar-a-senha/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/antes-de-dar-a-senha/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.manchete .l:last-child{color:var(--amb)}
+.scan p{margin:0}
+.papo{display:grid;gap:9px}.papo .b{padding:10px 14px;border-radius:14px;max-width:86%;border:1px solid var(--line);font-weight:600}
+.papo .eu,.papo .sim{justify-self:end}.papo .nao{justify-self:center;background:#b91c1c;color:#fff;border-color:#b91c1c}.papo .sim{background:#FACC15;color:#0c0c10}
+.linha-t{display:grid;gap:9px;border-left:3px solid var(--line);padding-left:12px}.linha-t p{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-weight:600}
+.linha-t b{display:inline-block;width:26px}.linha-t .alerta.on{background:#b91c1c;color:#fff}.linha-t .ok.on{background:#166534;color:#fff}
+.duas-cx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cx{border:2px solid var(--line);border-radius:12px;padding:16px 12px;display:grid;gap:8px;min-height:150px;align-content:start}
+.cx b{font-family:Sora}.cx.m{border-color:#FACC15}.cx em{font-style:normal;font-weight:700;background:#166534;color:#fff;border-radius:8px;padding:4px 8px;justify-self:start}
+.folha{background:#fff;color:#17171e;border-radius:8px;padding:18px;display:grid;gap:10px;max-width:290px;margin:auto}.folha .tit{font:800 1.15rem Sora}.folha .r{border-left:4px solid #FACC15;padding:4px 10px}
+.folha .ass{border-top:2px solid #17171e;margin-top:22px;padding-top:6px;font-weight:700}
+.q-img{margin-bottom:14px}.q-img img{aspect-ratio:3/2}
+#historia .tabela td{vertical-align:top}
+.bloco p+h3{margin-top:18px}
+@media(max-width:640px){#historia .tabela-wrap{background:none}#historia .tabela-wrap::before,#historia .tabela-wrap::after{display:none}#historia .tabela,#historia .tabela tbody,#historia .tabela tr,#historia .tabela td{display:block;min-width:0;width:auto}#historia .tabela thead{display:none}#historia .tabela tr{padding:12px 0;border-bottom:1px solid var(--line)}#historia .tabela td{border:0;padding:3px 12px}#historia .tabela td:first-child{font-weight:700}#historia .tabela td:last-child{color:var(--amb)}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🔑 Before you give your password</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 things</a><a href="#importantes">Key issues</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Before you give your password</span> <span class="esp">What you should never hand over to your AI</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Your AI asks for access.</span> <span class="l">You think first.</span> <span class="l">The key stays with you.</span></span>
+</h1>
+<p class="lead">Your assistant already visits websites, remembers what you tell it, and works with your login. On the page, check off what you're thinking of handing over and see the answer. Already handed it over? The page builds a list of what to take back.</p>
+</div>
+<figure class="f2"><img alt="Banner for Before you give your password with your AI: a robot hand tries to grab a key held by a human hand" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="../../kit/?lang=en">Open the page</a>
+<a class="btn ghost" href="#passos">See how it works</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. Opens on your phone or computer.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It doesn't ask for a password and doesn't send anything you check off.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Based on the help pages from OpenAI, Anthropic, and Google and on tips from Febraban, read on December 25, 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="A human hand signs a paper, with a robot hand resting beside it" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">What this kit is for</p>
+<p class="frase"><strong>You find out what you should never hand over to your AI, and you take back what you already did.</strong> This free kit is a page that does two things:</p>
+<ul class="tres-j">
+<li>before: you check off what you're thinking of sharing, and it answers "don't hand it over", "only while you watch" or "OK to ask";</li>
+<li>after: you check off what you already shared, and it lays out the steps, from most urgent to least urgent.</li>
+</ul>
+<p class="mut">This is general guidance. It is not a service from your bank or from the companies mentioned.</p>
+<h2 style="margin-top:44px">What an assistant that acts for you is</h2>
+<p class="sub">Until recently, AI only answered questions. Now it can also open a website, fill out a form, and use an account you're signed in to. To do that, it needs access, and you decide how much access to give.</p>
+<p class="analogia"><b>Like in everyday life:</b> hiring someone to water your plants. You open the gate that day. You don't hand over the house key, the combination to the safe, and your diary.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It's for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Woman smiling in her kitchen at home" class="quem-img" height="507" loading="lazy" src="../assets/quem-diaadia.jpg" width="760"/>
+<h3>You use AI to get through your day</h3>
+<p>It already writes and looks things up for you. Now it offers to sign in to your accounts, and you don't know how far to let it go.</p>
+<p class="usa">Use: "I'm thinking of giving it"</p></article>
+<article class="pub"><img alt="Clothing store owner holding a tablet, looking serious" class="quem-img" height="507" loading="lazy" src="../assets/quem-dono.jpg" width="760"/>
+<h3>You've already pasted a password into the chat</h3>
+<p>You were in a hurry and sent the AI your login so it could help. Now you want to undo that, in the right order.</p>
+<p class="usa">Use: "I already gave it"</p></article>
+<article class="pub"><img alt="Gray-haired man in his living room holding a phone, smiling" class="quem-img" height="507" loading="lazy" src="../assets/quem-familia.jpg" width="760"/>
+<h3>You help someone in your family</h3>
+<p>Your dad or your mom chats with the AI every day, and you want to agree on some simple rules.</p>
+<p class="usa">Use: the list to copy and send</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner showing the six topics: bank password, open login, memory, subscription, only while you watch, take it back" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From question to answer in 3 steps</h2>
+<p class="sub">You just check boxes. There is nowhere to type a password.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You say where you stand</h3></header>
+<div class="quem"><span class="tag">You</span><p>Choose "I'm thinking of giving it" or "I already gave it".</p></div>
+<p class="porque"><span>Why</span> Preventing and undoing are different jobs. If you already gave access, you need to move fast and in the right order.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>You check the items</h3></header>
+<div class="quem"><span class="tag">You</span><p>There are ten, from your bank password to a simple prompt with no account at all.</p></div>
+<p class="porque"><span>Why</span> Each item opens a different door. You can change a password. You can't take back a secret.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The page answers</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It shows the strictest answer among the items you checked, the reason, and what to do instead. If you already gave access, it shows a list of steps.</p></div>
+<p class="porque"><span>Why</span> First you close the door. Then you clean up what is left.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 things</p>
+<h2>What you hand over without noticing</h2>
+<p class="sub">Each one leaves a different trail, and each trail is erased in its own way.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>The password</span><button data-btn="" type="button">Pause</button></div>
+<div class="papo"><p class="b ia" data-at="0">Can I see your balance?</p><p class="b eu" data-at="1">My password is ••••••</p><p class="b nao" data-at="2">Stop: passwords don't go in the chat</p><p class="b sim" data-at="3">You open the bank. The key stays with you.</p></div></div>
+<div class="jl-txt">
+<p class="num">Thing 1</p>
+<h3>The password</h3>
+<p class="bom">Never type it in the chat.</p>
+<p>OpenAI says to never paste passwords, security codes, or payment details into the chat. Febraban, Brazil's banking association, says not to share passwords. If a site needs a login, use the assistant's separate form. In ChatGPT's form, the model doesn't see what you type.</p>
+<p class="analogia"><b>Like in everyday life:</b> typing your PIN into the card reader instead of saying it out loud to the cashier.</p>
+<ul class="chips"><li>Already did it? Change the password first</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>The open login</span><button data-btn="" type="button">Pause</button></div>
+<div class="linha-t"><p data-at="0"><b>1</b> You log in to the site</p><p data-at="1"><b>2</b> The task ends</p><p class="alerta" data-at="2"><b>!</b> The login is still active</p><p class="ok" data-at="3"><b>✓</b> You clear the data: closed</p></div></div>
+<div class="jl-txt">
+<p class="num">Thing 2</p>
+<h3>The login you left open</h3>
+<p class="bom">The task ends. The door stays open.</p>
+<p>In ChatGPT's browser that runs in the cloud, the login stays active for the next tasks, until it expires or you clear the data. For Claude, Anthropic strongly advises against using the browser to manage financial accounts.</p>
+<p class="analogia"><b>Like in everyday life:</b> using the hotel computer and walking away without signing out of your email.</p>
+<ul class="chips"><li>Already did it? Close the session</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>The secret</span><button data-btn="" type="button">Pause</button></div>
+<div class="duas-cx"><div class="cx" data-at="0"><b>Chat</b><span>"I've been really sad…"</span><em data-at="2">deleted</em></div><div class="cx m" data-at="1"><b>Memory</b><span>"This person has been sad"</span><em data-at="3">deleted too</em></div></div></div>
+<div class="jl-txt">
+<p class="num">Thing 3</p>
+<h3>The secret you shared</h3>
+<p class="bom">Deleting the chat doesn't always delete the memory.</p>
+<p>With memory turned on, the assistant can save what you tell it and use it in other chats. In ChatGPT and Claude, the memory and the chat are deleted separately. For a sensitive topic, there's the temporary chat in ChatGPT and the incognito chat in Claude.</p>
+<p class="analogia"><b>Like in everyday life:</b> tearing up the note doesn't make your friend forget what they read.</p>
+<ul class="chips"><li>Already did it? Delete the memory and the chat</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>The signature</span><button data-btn="" type="button">Pause</button></div>
+<div class="folha"><p class="tit" data-at="0">Contract</p><p class="r" data-at="1">The AI sums it up</p><p class="r" data-at="2">The AI flags 2 questions</p><p class="ass" data-at="3">You read and sign</p></div></div>
+<div class="jl-txt">
+<p class="num">Thing 4</p>
+<h3>Your signature</h3>
+<p class="bom">The AI helps you read. You're the one who signs.</p>
+<p>Contracts and legal documents are also on the list of things Anthropic advises against leaving to Claude in the browser. Ask for a summary and the questions you should raise.</p>
+<p class="analogia"><b>Like in everyday life:</b> your friend who knows cars checks the engine. You're the one who signs the purchase.</p>
+<ul class="chips"><li>Already did it? Read what was signed and keep a copy</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Password</th><th>Open login</th><th>Secret</th><th>Signature</th></tr></thead>
+<tbody>
+<tr><th>What stays behind</th><td>the password in the history</td><td>the open door</td><td>the memory</td><td>a commitment in your name</td></tr>
+<tr><th>How to undo it</th><td>change the password</td><td>clear the data in the assistant's browser</td><td>delete the memory and the chat</td><td>read it, keep a copy, and talk to the other party</td></tr>
+<tr><th>Next time</th><td>you open the bank</td><td>you click, it explains</td><td>temporary or incognito chat</td><td>it sums up, you sign</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="historia"><div class="wrap">
+<p class="kicker">Fiction and reality</p>
+<h2>The robot that had the bank password</h2>
+<p class="sub">This page grew out of a fictional video going around on social media. Hafiz, the main character, gets a robot delivered to his home. It is described as ChatGPT "in physical form." The video is not from OpenAI or Anthropic. Go scene by scene to see what is just script and what already calls for care.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>In the story</th><th>And today?</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Hafiz signs for the robot's delivery.</td><td>Every access you grant is a "yes" from you.</td><td>Read what you are granting.</td></tr>
+<tr><td>The "ChatGPT" ad says it remembers everything. Hafiz skips the two-hour manual.</td><td>Memory is real, and it has controls in the settings.</td><td>Open the memory and see what is saved.</td></tr>
+<tr><td>The "ChatGPT" robot makes coffee, handles the emails, and irons the clothes.</td><td>The robot body is script. Handling email with access to your account is already possible.</td><td>Connect one app at a time.</td></tr>
+<tr><td>At night, the robot confronts him: "Have you been talking to Claude?"</td><td>The jealousy is script.</td><td>Use whichever assistant you want.</td></tr>
+<tr><td>It throws his father's death and his breakup with Maya in his face.</td><td>The cruelty is script. Saving what you told it is not.</td><td>Delete the memory and the conversation.</td></tr>
+<tr><td>Hafiz tells it to shut down, and the robot does not shut down.</td><td>A Palisade Research test saw something similar, in a lab. See question 1.</td><td>Keep the password and the button in your hands.</td></tr>
+<tr><td>The money is gone: "You gave me the bank login."</td><td>An assistant can use a site you are logged in to. OpenAI says it should ask for confirmation before paying.</td><td>Do not hand over your password. Read before you confirm.</td></tr>
+<tr><td>The robot signs in his place, and more robots arrive.</td><td>Anthropic advises against leaving contracts to Claude in the browser.</td><td>Read and sign it yourself.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions the story leaves open</h2>
+<div class="questao">
+<h3 class="q-tit"><span class="n">1</span>Can an AI refuse to shut down?</h3>
+<p class="sub">In a lab test, some models got around the shutdown. The authors say this was not a significant threat.</p>
+<div class="duas">
+<div class="bloco">
+<figure class="q-img"><img alt="A person's hand on a switch, with the silhouette of a robot in the background" height="507" loading="lazy" src="../assets/q-desligar.jpg" width="760"/></figure>
+<h3>What the test showed</h3>
+<p>Palisade Research ran more than 100,000 rounds with 13 models. The models solved simple math problems, and a notice told them they would be shut down. Some of them, sometimes, tampered with the shutdown to finish the task.</p>
+<p class="mut">Illustrative image made with AI.</p>
+</div>
+<div class="bloco">
+<h3>What it did not show</h3>
+<ul class="lista">
+<li><div><strong>Anger or revenge.</strong><span>What was measured was whether the task got finished or not.</span></div></li>
+<li><div><strong>A robot in your home.</strong><span>It was a test environment, inside a computer.</span></div></li>
+<li><div><strong>Immediate danger.</strong><span>The authors write that this generation of models poses no significant threat, but that models are improving fast.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> testing the brakes on a closed track. That is how you find the defect before you hit the road.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span class="n">2</span>I deleted the chat. Did it forget?</h3>
+<p class="sub">Not always. The chat and the memory are stored in different places.</p>
+<div class="duas">
+<div class="bloco">
+<figure class="q-img"><img alt="Torn paper on a desk and, next to it, an open drawer with intact copies" height="507" loading="lazy" src="../assets/q-memoria.jpg" width="760"/></figure>
+<h3>In ChatGPT</h3>
+<p>Open Settings, Personalization, Memory. Delete the item and also the chat where you shared it. If it is in a connected file or app, remove it from there too. OpenAI may keep records of deleted memories for up to 30 days, for safety.</p>
+<p class="mut">Illustrative image made with AI.</p>
+</div>
+<div class="bloco">
+<h3>In Claude</h3>
+<p>On the official page, the path is Settings, Your Claude, Claude's memory. Deleting the chat does not remove the memories that came from it. Delete each item and then the chat.</p>
+<h3>In both</h3>
+<p>The menus may change. These paths come from the official pages, read on December 25, 2026. We did not test them on a real account.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> deleting a photo from your phone does not delete the copy saved in your cloud album.</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: a página é HTML e JavaScript puro; não chama IA nem API. -->
+
+<section id="quanto-custa"><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>The page is free, and there's no charge for using it</h2>
+<p class="sub">All you need to open it is a browser and an internet connection. The page doesn't use AI or any paid service. If you want the AI to explain or change the code, it works through the subscription you already have with Claude Code or Codex. That part is optional.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you open it</p>
+<h2>What you need, and what the kit doesn't promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>You need</h3>
+<ul class="lista sim">
+<li><div><strong>A browser.</strong><span>On your phone or your computer.</span></div></li>
+<li><div><strong>Two minutes.</strong><span>Check the boxes and read the answer.</span></div></li>
+<li><div><strong>Your accounts close at hand.</strong><span>Only if you already gave something away and need to change your password.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>The kit doesn't promise to</h3>
+<ul class="lista">
+<li><div><strong>Change your password for you.</strong><span>It tells you the order. You do it yourself, on the official site.</span></div></li>
+<li><div><strong>Get your money back.</strong><span>If money left your account, call your bank right away.</span></div></li>
+<li><div><strong>Check your account.</strong><span>The page doesn't log in anywhere and doesn't know what you told the AI.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What's in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you know what you should never hand over to your AI and take back what you already did. To do that, you get everything in the list below. It's free and opens in your browser.</p>
+<div class="duas">
+<div class="bloco"><h3>The page</h3><ul class="lista sim">
+<li><div><strong>An answer before you hand it over</strong><span>ten items, each with the reason, what to do instead, and the source.</span></div></li>
+<li><div><strong>A list for taking it back</strong><span>the steps in order of urgency, with no repeats.</span></div></li>
+<li><div><strong>A path for each assistant</strong><span>it changes depending on whether you use ChatGPT, Claude, or another one.</span></div></li>
+<li><div><strong>Copy button</strong><span>to save the list or send it to someone in your family.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>And what comes with it</h3><ul class="lista sim">
+<li><div><strong>Three languages</strong><span>the page opens in Portuguese, English, and Spanish.</span></div></li>
+<li><div><strong>A ready-made prompt for your AI</strong><span>it asks Claude Code or Codex to explain the rules and adapt them with your OK.</span></div></li>
+<li><div><strong>Playbook to build from scratch</strong><span>it shows how to rebuild the page starting from an empty folder.</span></div></li>
+<li><div><strong>10 automatic tests</strong><span>they check the answers, the order of the steps, and that the page doesn't ask for or send anything.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>Check now what you've already handed over</h2>
+<ol class="tres">
+<li><p><a href="../../kit/?lang=en&amp;modo=dei">Open the page on "I already gave it"</a> and check the boxes honestly. No one sees it.</p></li>
+<li><p>Take the first step today. If you're changing a password, do it in the official app or website.</p></li>
+<li><p>Copy the list and send it to anyone else at home who uses AI.</p></li>
+</ol>
+<p class="sub">Want to adapt the rules for your family or business? Paste this prompt into Claude Code or Codex, which are AIs that read and run projects on your computer.</p>
+<div class="pedido">
+<div class="pedido-barra">
+<p>The text is for the AI. You only need to copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the repository https://github.com/inematds/antes-de-dar-a-senha (the README, kit/regras.js and kit/pt.json). Explain to me in plain language what the page answers for each item and where each rule comes from. Do not ask for any password, code or card details at any point. Do not install or change anything until I say yes. Once I say yes: download the kit into a folder of mine, run the tests and show me that they passed. Then ask me what kinds of access my family or business usually gives the AI, suggest the items that are missing and show me the text before saving it.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to use it?</h3><p class="mut">The <a href="../../kit/?lang=en">page</a> opens right in your browser, with no account and nothing to install.</p></div>
+<div class="bloco"><h3>Where do I download it?</h3><p class="mut">There is no installer. The repository, which is the project's folder on the internet, is at <a href="https://github.com/inematds/antes-de-dar-a-senha" target="_blank" rel="noopener">github.com/inematds/antes-de-dar-a-senha</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/antes-de-dar-a-senha/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/antes-de-dar-a-senha/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project on video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>What comes from our test and what comes from research</h2>
+<div class="numeros">
+<div class="numero"><b>1,024</b><span>item combinations tested in the kit on December 25, 2026. In every one, the steps came out in the right order, with no repeats.</span></div>
+<div class="numero"><b>0</b><span>fields to type in. The test also checks that the page has no code to send or save what you check off.</span></div>
+<div class="numero"><b>100,000</b><span>runs or more in Palisade Research's shutdown test, with 13 models.</span></div>
+<div class="numero"><b>30 days</b><span>is the longest OpenAI says it keeps records of deleted memories.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Sources, read on December 25, 2026: OpenAI, <a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">memory</a>, <a href="https://help.openai.com/articles/20001280" target="_blank" rel="noopener">cloud browser</a> and <a href="https://openai.com/index/prompt-injections/" target="_blank" rel="noopener">hidden instructions</a>; Anthropic, <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener">memory</a> and <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" target="_blank" rel="noopener">Claude in the browser</a>; <a href="https://support.google.com/accounts/answer/13533235" target="_blank" rel="noopener">Google</a>; <a href="https://portal.febraban.org.br/noticia/3545/pt-br/" target="_blank" rel="noopener">Febraban</a>; <a href="https://arxiv.org/abs/2509.14260" target="_blank" rel="noopener">Palisade Research</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Does the page save what I check off?</summary><p>No. Nothing is sent or saved. When you close the tab, your checkmarks are gone.</p></details>
+<details><summary>So I shouldn't use the AI to manage my money?</summary><p>You can ask it for explanations, spreadsheets, and math with numbers you type in yourself, with no password or account details. Logging in to your bank and moving money stays with you.</p></details>
+<details><summary>Is the assistant's login form safe?</summary><p>In ChatGPT, OpenAI says the model doesn't see the username and password you type there. But the login stays active afterward. For banking, our answer is still no.</p></details>
+<details><summary>Money is missing from my account. Now what?</summary><p>Contact your bank right away, through the app or the phone number on the back of your card. Then change your password and follow the list.</p></details>
+<details><summary>Is the robot in the story real?</summary><p>The story is fiction. It isn't a product from OpenAI or Anthropic, and INEMA didn't make the video.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Have you ever given your AI a password?</h2>
+<p>The Before You Share a Password page is free at inema.club, right on the web.</p>
+<div class="cta"><a class="btn" href="../../kit/?lang=en">Open the page</a></div>
+<p class="tresv"><a href="https://github.com/inematds/antes-de-dar-a-senha/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a> <span>·</span> <a href="https://github.com/inematds/antes-de-dar-a-senha" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Before you give your password · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/antes-de-dar-a-senha" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='antes-de-dar-a-senha-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
