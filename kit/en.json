@@ -17,7 +17,7 @@
   "banco": {
    "nome": "Your bank password",
    "porque": "A password is not something you share, not even with a program. Whoever has the password can get in without you.",
-   "troca": "Open the bank yourself. If you want help with the math, copy only the numbers, without the branch, account number or password."
+   "troca": "Open the bank yourself. If you want help with the math, copy only the numbers, without account numbers or passwords."
   },
   "codigo": {
    "nome": "The code sent to your phone",
@@ -124,6 +124,7 @@
   "segredo": "I shared something painful or a secret",
   "tarefa": "I only asked for research, summaries or writing, with no account"
  },
- "tDinheiro": "Did money leave that you did not send? Contact the bank before anything else, through the app or the phone number on the back of your card.",
- "ver": "See the answer"
+ "tDinheiro": "Is money missing that you didn't send? Contact your bank before anything else, through the app or the phone number on the back of your card.",
+ "ver": "See my list",
+ "desc": "Check what you are thinking of handing to the assistant, or what you have already handed over. The page shows the answer and what to do. It does not ask for any password."
 }

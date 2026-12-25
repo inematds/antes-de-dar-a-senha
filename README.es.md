@@ -13,10 +13,10 @@ El asistente de IA ya entra en sitios web, recuerda lo que le cuentas y trabaja 
 **Pedido para pegar en tu IA (Claude Code o Codex):**
 
 ```text
-Lee el repositorio https://github.com/inematds/antes-de-dar-a-senha (el README, kit/regras.js y kit/pt.json).
+Lee el repositorio https://github.com/inematds/antes-de-dar-a-senha (el README.es.md, kit/regras.js y kit/es.json).
 Explícame en lenguaje simple qué responde la página para cada ítem y de dónde viene cada regla.
-No pidas ninguna contraseña, código ni dato de tarjeta en ningún momento. No instales ni cambies nada antes de mi sí.
-Con mi sí, descarga el kit, ejecuta las pruebas y muestra que pasaron.
+No pidas ninguna contraseña, código ni dato de tarjeta en ningún momento. No instales ni cambies nada antes de que yo diga que sí.
+Cuando diga que sí, descarga el kit, ejecuta las pruebas y muestra que pasaron.
 ```
 
 ## Cuánto cuesta
@@ -51,7 +51,7 @@ Este kit sirve para que sepas qué no entregarle nunca a tu IA y para recuperar 
 |---|---|---|---|
 | 1 | Descargar | `git clone https://github.com/inematds/antes-de-dar-a-senha && cd antes-de-dar-a-senha` | 🧠 |
 | 2 | Revisar | `node --test tests/regras.test.js` → 11 pruebas pasando | ⚙️ |
-| 3 | Abrir | abrir `kit/index.html` en el navegador (no necesita servidor) | 🧠 |
+| 3 | Abrir | abrir `kit/index.html?lang=es` en el navegador (no necesita servidor) | 🧠 |
 | 4 | Cambiar un texto o ítem | editar `kit/pt.json` (y `en.json`, `es.json`) o `kit/regras.js`; después `node kit/juntar.js` y las pruebas | 🧠 |
 | 5 | Publicar | `git push` → GitHub Pages publica solo (`.github/workflows/pages.yml`) | ⚙️ |
 
@@ -77,8 +77,8 @@ No cambia contraseñas, no entra en cuentas, no recupera dinero y no sabe lo que
 
 Leídas el 25/12/2026, en inglés, menos la de Febraban:
 
-- OpenAI: [memoria en ChatGPT](https://help.openai.com/en/articles/8590148-memory-faq), [navegador en la nube](https://help.openai.com/articles/20001280) y [órdenes escondidas](https://openai.com/index/prompt-injections/)
-- Anthropic: [memoria en Claude](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) , [Claude en el navegador](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely) y [permisos de la extensión](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide)
+- OpenAI: [memoria en ChatGPT](https://help.openai.com/en/articles/8590148-memory-faq), [navegador en la nube](https://help.openai.com/articles/20001280) y [órdenes ocultas](https://openai.com/index/prompt-injections/)
+- Anthropic: [memoria en Claude](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context), [Claude en el navegador](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely) y [permisos de la extensión](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide)
 - Google: [aplicaciones vinculadas](https://support.google.com/accounts/answer/13533235)
 - Febraban: [25 consejos para prevenir estafas](https://portal.febraban.org.br/noticia/3545/pt-br/)
 - Palisade Research: [prueba de apagado, arXiv:2509.14260](https://arxiv.org/abs/2509.14260)

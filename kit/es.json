@@ -52,7 +52,7 @@
   "compra": {
    "nome": "Hacer una compra o una reserva",
    "porque": "El asistente debe pedir tu confirmación antes de pagar. Confirmar sin leer es lo mismo que no tener confirmación.",
-   "troca": "Revisa la tienda, el importe y la dirección antes de decir que sí."
+   "troca": "Revisa la tienda, el monto y la dirección antes de decir que sí."
   },
   "segredo": {
    "nome": "Contar un dolor o un secreto",
@@ -89,7 +89,7 @@
    "nome": "Cierra la sesión que quedó abierta",
    "como": {
     "chatgpt": "En ChatGPT: Configuración, Navegador en la nube, Datos del navegador, Cookies. Borrar los datos del sitio cierra la sesión.",
-    "claude": "Cierra la sesión en el propio sitio. Si usaste la extensión de Claude en Chrome: icono de Claude, tres puntos, \"Extension settings\". Ahí le quitas el permiso al sitio.",
+    "claude": "Cierra la sesión en el propio sitio. Si usaste la extensión de Claude en Chrome: icono de Claude, tres puntos, \"Extension settings\" (configuración de la extensión). Ahí le quitas el permiso al sitio.",
     "outro": "Sal de la cuenta en el sitio y busca, en la seguridad de la cuenta, la opción de cerrar las demás sesiones."
    }
   },
@@ -125,5 +125,6 @@
   "tarefa": "Solo pedí búsquedas, resúmenes o textos, sin ninguna cuenta"
  },
  "tDinheiro": "¿Salió dinero y no fuiste tú? Habla con el banco antes que nada, por la aplicación o por el teléfono del reverso de la tarjeta.",
- "ver": "Ver la respuesta"
+ "ver": "Ver mi lista",
+ "desc": "Marca lo que piensas entregarle al asistente, o lo que ya le entregaste. La página muestra la respuesta y qué hacer. No pide ninguna contraseña."
 }

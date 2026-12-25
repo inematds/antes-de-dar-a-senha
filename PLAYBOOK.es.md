@@ -34,7 +34,7 @@ Antes de escribir una regla, lee las páginas oficiales de los asistentes que us
 
 ## Fase 2: las reglas
 
-**Pedido para la IA:** "Crea `kit/regras.js` con diez ítems. Cada uno tiene `id`, `resposta` (`nao`, `olhando` o `pode`), `fontes` y `passos` para deshacer. Escribe `resposta(ids)`, que devuelve la más dura entre los ítems marcados, y `plano(ids)`, que junta los pasos sin repetir en este orden: cambiar la contraseña, tarjeta, cerrar la sesión, dos pasos, revisar el extracto, desconectar la aplicación, documento, borrar la memoria."
+**Pedido para la IA:** "Crea `kit/regras.js` con diez ítems. Cada uno tiene `id`, `resposta` (`nao`, `olhando` o `pode`), `fontes` y `passos` para deshacer. Escribe `resposta(ids)`, que devuelve la más dura entre los ítems marcados, y `plano(ids)`, que junta los pasos sin repetir en este orden: cambiar la contraseña, tarjeta, cerrar la sesión, dos pasos, revisar el estado de cuenta, desconectar la aplicación, documento, borrar la memoria."
 
 **Comprueba:** marcar "contraseña del banco" y "secreto" devuelve cambiar la contraseña en primer lugar.
 

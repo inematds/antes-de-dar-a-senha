@@ -91,7 +91,7 @@ const TEXTOS = {
     "nome": "Feche a sessão que ficou aberta",
     "como": {
      "chatgpt": "No ChatGPT: Configurações, Navegador na nuvem, Dados do navegador, Cookies. Apagar os dados do site encerra o login.",
-     "claude": "Saia da conta no próprio site. Se usou a extensão do Claude no Chrome: ícone do Claude, três pontos, \"Extension settings\". Ali você retira a permissão do site.",
+     "claude": "Saia da conta no próprio site. Se usou a extensão do Claude no Chrome: ícone do Claude, três pontos, \"Extension settings\" (configurações da extensão). Ali você retira a permissão do site.",
      "outro": "Saia da conta no site e procure, na segurança da conta, a opção de encerrar as outras sessões."
     }
    },
@@ -127,7 +127,8 @@ const TEXTOS = {
    "tarefa": "Só pedi pesquisa, resumo ou texto, sem conta nenhuma"
   },
   "tDinheiro": "Saiu dinheiro que não foi você? Fale com o banco antes de tudo, pelo aplicativo ou pelo telefone do verso do cartão.",
-  "ver": "Ver a resposta"
+  "ver": "Ver a minha lista",
+  "desc": "Marque o que você pensa em entregar ao assistente, ou o que já entregou. A página mostra a resposta e o que fazer. Ela não pede nenhuma senha."
  },
  "en": {
   "titulo": "Before you give your AI your password",
@@ -148,7 +149,7 @@ const TEXTOS = {
    "banco": {
     "nome": "Your bank password",
     "porque": "A password is not something you share, not even with a program. Whoever has the password can get in without you.",
-    "troca": "Open the bank yourself. If you want help with the math, copy only the numbers, without the branch, account number or password."
+    "troca": "Open the bank yourself. If you want help with the math, copy only the numbers, without account numbers or passwords."
    },
    "codigo": {
     "nome": "The code sent to your phone",
@@ -255,8 +256,9 @@ const TEXTOS = {
    "segredo": "I shared something painful or a secret",
    "tarefa": "I only asked for research, summaries or writing, with no account"
   },
-  "tDinheiro": "Did money leave that you did not send? Contact the bank before anything else, through the app or the phone number on the back of your card.",
-  "ver": "See the answer"
+  "tDinheiro": "Is money missing that you didn't send? Contact your bank before anything else, through the app or the phone number on the back of your card.",
+  "ver": "See my list",
+  "desc": "Check what you are thinking of handing to the assistant, or what you have already handed over. The page shows the answer and what to do. It does not ask for any password."
  },
  "es": {
   "titulo": "Antes de darle la contraseña a tu IA",
@@ -312,7 +314,7 @@ const TEXTOS = {
    "compra": {
     "nome": "Hacer una compra o una reserva",
     "porque": "El asistente debe pedir tu confirmación antes de pagar. Confirmar sin leer es lo mismo que no tener confirmación.",
-    "troca": "Revisa la tienda, el importe y la dirección antes de decir que sí."
+    "troca": "Revisa la tienda, el monto y la dirección antes de decir que sí."
    },
    "segredo": {
     "nome": "Contar un dolor o un secreto",
@@ -349,7 +351,7 @@ const TEXTOS = {
     "nome": "Cierra la sesión que quedó abierta",
     "como": {
      "chatgpt": "En ChatGPT: Configuración, Navegador en la nube, Datos del navegador, Cookies. Borrar los datos del sitio cierra la sesión.",
-     "claude": "Cierra la sesión en el propio sitio. Si usaste la extensión de Claude en Chrome: icono de Claude, tres puntos, \"Extension settings\". Ahí le quitas el permiso al sitio.",
+     "claude": "Cierra la sesión en el propio sitio. Si usaste la extensión de Claude en Chrome: icono de Claude, tres puntos, \"Extension settings\" (configuración de la extensión). Ahí le quitas el permiso al sitio.",
      "outro": "Sal de la cuenta en el sitio y busca, en la seguridad de la cuenta, la opción de cerrar las demás sesiones."
     }
    },
@@ -385,7 +387,8 @@ const TEXTOS = {
    "tarefa": "Solo pedí búsquedas, resúmenes o textos, sin ninguna cuenta"
   },
   "tDinheiro": "¿Salió dinero y no fuiste tú? Habla con el banco antes que nada, por la aplicación o por el teléfono del reverso de la tarjeta.",
-  "ver": "Ver la respuesta"
+  "ver": "Ver mi lista",
+  "desc": "Marca lo que piensas entregarle al asistente, o lo que ya le entregaste. La página muestra la respuesta y qué hacer. No pide ninguna contraseña."
  }
 };
 if (typeof module !== "undefined") module.exports = TEXTOS;

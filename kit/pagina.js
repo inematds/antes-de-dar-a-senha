@@ -9,7 +9,7 @@
   const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
   const como = c => typeof c === 'string' ? c : c[est.ia];
 
-  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang; document.title = T.titulo;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang; document.title = T.titulo; document.querySelector('meta[name=description]').content = T.desc;
   $('t').textContent = T.titulo; $('lead').textContent = T.lead; $('rodape').textContent = T.rodape;
   $('guia').textContent = T.guia; $('guia').href = '../guia/' + (lang === 'pt' ? '' : lang + '/');
   document.querySelectorAll('.lang a').forEach(a => a.classList.toggle('on', a.dataset.l === lang));
